@@ -20,6 +20,11 @@ jobs:
       # This registers the checked-out directory as the real tap instead.
       - run: brew tap SRock44/soundkitten "$GITHUB_WORKSPACE/homebrew-soundkitten"
 
+      # Third-party taps are untrusted by default, brew audit/install refuse
+      # to load them otherwise (confirmed live: "Refusing to load cask ...
+      # from untrusted tap"). This is our own tap in CI, safe to trust.
+      - run: brew trust SRock44/soundkitten
+
       - run: brew style --cask soundkitten
       - run: brew audit --cask soundkitten
       - run: brew install --cask --verbose soundkitten
