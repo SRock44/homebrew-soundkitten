@@ -8,13 +8,14 @@ cask "soundkitten" do
   url "https://updates.soundkitten.org/#{version}/SoundKitten_#{version}_#{arch}.dmg"
   name "SoundKitten"
   desc "Unofficial, open-source, streaming-only client for SoundCloud"
-  homepage "https://soundkitten.org"
+  homepage "https://soundkitten.org/"
 
   # The app isn't notarized (no Apple Developer Program membership yet, see
   # soundkitten.org/download for the manual workaround). Homebrew installs
   # bypass Gatekeeper's quarantine flag as part of a normal `brew install
   # --cask`, so this is the clean install path until that changes.
   auto_updates true
+  depends_on macos: ">= :monterey"
 
   app "SoundKitten.app"
 
