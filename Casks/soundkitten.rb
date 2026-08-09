@@ -15,7 +15,7 @@ cask "soundkitten" do
   # bypass Gatekeeper's quarantine flag as part of a normal `brew install
   # --cask`, so this is the clean install path until that changes.
   auto_updates true
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "SoundKitten.app"
 
