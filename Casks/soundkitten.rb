@@ -11,13 +11,21 @@ cask "soundkitten" do
   homepage "https://soundkitten.org/"
 
   # The app isn't notarized (no Apple Developer Program membership yet, see
-  # soundkitten.org/download for the manual workaround). Homebrew installs
-  # bypass Gatekeeper's quarantine flag as part of a normal `brew install
-  # --cask`, so this is the clean install path until that changes.
+  # soundkitten.org/download for the manual workaround). Homebrew does NOT
+  # strip the quarantine flag by default for a plain `app` stanza (confirmed
+  # live: a brew-installed copy still got Gatekeeper's "damaged" rejection),
+  # so this has to be done explicitly, otherwise this cask is no better than
+  # just downloading the dmg directly.
   auto_updates true
   depends_on macos: :monterey
 
   app "SoundKitten.app"
+
+  postflight do
+    system_command "/usr/bin/xattr",
+                    args: ["-dr", "com.apple.quarantine", "#{appdir}/SoundKitten.app"],
+                    sudo: false
+  end
 
   zap trash: [
     "~/Library/Application Support/com.soundkitten.app",
