@@ -22,9 +22,7 @@ cask "soundkitten" do
   app "SoundKitten.app"
 
   postflight do
-    system_command "/usr/bin/xattr",
-      args: ["-dr", "com.apple.quarantine", "#{appdir}/SoundKitten.app"],
-      sudo: false
+    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/SoundKitten.app"]
   end
 
   zap trash: [
