@@ -11,7 +11,15 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: homebrew-soundkitten
 
-      - run: brew style --cask Casks/soundkitten.rb
-      - run: brew audit --cask Casks/soundkitten.rb
-      - run: brew install --cask --verbose Casks/soundkitten.rb
+      # Homebrew's style/audit/install commands only recognize a cask that
+      # actually belongs to a registered tap, a loose checkout isn't enough
+      # (confirmed live: "Homebrew requires casks to be in a tap, rejecting").
+      # This registers the checked-out directory as the real tap instead.
+      - run: brew tap SRock44/soundkitten "$GITHUB_WORKSPACE/homebrew-soundkitten"
+
+      - run: brew style --cask soundkitten
+      - run: brew audit --cask soundkitten
+      - run: brew install --cask --verbose soundkitten
