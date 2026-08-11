@@ -1,9 +1,9 @@
 cask "soundkitten" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.2.2"
-  sha256 arm:   "94a50014c4b83704ba27d0f1e826c30a54d1cb0545c357487141740f5923e0b9",
-         intel: "387d32b5e5e4ff14315e7ded1250e8dea68e8d03820df8b017f852f8bab99844"
+  version "0.2.3"
+  sha256 arm:   "840a111b2b3b56ce38f57d009151d95b04af528d0afd47a1924d252b755d5cd8",
+         intel: "38054a9e2ec9c45ea7e85e603b096773a1672105d7d08e48e8eb617ff0e1f8d8"
 
   url "https://updates.soundkitten.org/#{version}/SoundKitten_#{version}_#{arch}.dmg"
   name "SoundKitten"
